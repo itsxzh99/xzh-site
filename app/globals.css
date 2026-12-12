@@ -1,13 +1,13 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
     color-scheme: light dark;
-    --color-bg: #FAF9F7;
-    --color-ink: #37352F;
+    --color-bg: #faf9f7;
+    --color-ink: #37352f;
     --color-muted: #787774;
-    --color-rule: #E8E6E1;
-    --color-link: #2383E2;
-    --color-code-bg: #F1EFEA;
+    --color-rule: #e8e6e1;
+    --color-link: #2383e2;
+    --color-code-bg: #f1efea;
     --content-width: 720px;
 }
 
@@ -15,12 +15,14 @@ body {
     margin: 0;
     background-color: var(--color-bg);
     color: var(--color-ink);
-    font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-family: system-ui, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
     font-size: 17px;
     line-height: 1.8;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
     line-height: 1.3;
 }
 
@@ -47,4 +49,74 @@ a {
 code {
     background: var(--color-code-bg);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.site-shell {
+    width: min(calc(100% - 48px), var(--content-width));
+    margin-inline: auto;
+}
+
+.site-header__row {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-nav {
+    margin-inline-start: auto; /* 在 flex 行里吃掉剩余空间，把导航推到行尾（从左到右时靠右，从右到左时靠左） */
+    font-size: 14px;
+}
+
+.site-nav__list {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-nav__link {
+    white-space: nowrap; /* 链接文字不折行，导航项宽度不够时保持一行，靠相邻项的 gap 排开 */
+}
+
+.site-nav__link[aria-current='page'] {
+    text-decoration: underline; /* 当前页链接：site-nav.tsx 命中路由时加上 aria-current="page"，这里据此画下划线 */
+}
+
+/* 页脚：顶部一条细线把它和正文分开，字号更小、颜色更弱，让它在视觉上退到背景 */
+.site-footer {
+    padding-block: 20px; /* 只留上下内边距，左右留白由外层 .site-shell 统一控制 */
+    border-top: 1px solid var(--color-rule);
+    font-size: 14px;
+    color: var(--color-muted); /* 弱化色；正文用 --color-ink，页脚不抢注意力 */
+}
+
+.site-footer__line {
+    margin: 0;
+}
+
+/* 跳转正文链接（skip link）：键盘用户按 Tab 的第一下就能跳过导航，直达 #main-content */
+.skip-link {
+    position: fixed; /* 固定在视口上，不随页面滚动，也不占文档流位置 */
+    top: 0;
+    left: 0;
+    transform: translateY(
+        -100%
+    ); /* 向上平移自身高度，藏到视口之外；聚焦时由 .skip-link:focus 移回 0 */
+    padding: 8px 12px;
+    background-color: var(--color-bg); /* 不透明底色，滑出时盖住下面的页头内容 */
+    border-bottom: 1px solid var(--color-rule);
+}
+
+.skip-link:focus {
+    transform: translateY(0); /* 聚焦时抵消上面的上移，让链接从视口顶部露出 */
+}
+
+/* 键盘聚焦指示：只在键盘操作触发的聚焦上画外圈，鼠标点击通常不显示 */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--color-ink); /* outline 不占布局空间，画在盒子外侧，不会把周围元素挤动 */
+    outline-offset: 3px; /* 外圈与元素之间留 3px 空隙，避免紧贴边缘看不清 */
 }
