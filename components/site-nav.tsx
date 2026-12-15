@@ -24,6 +24,7 @@ export function SiteNav() {
                                 className="site-nav__link"
                                 href={item.href}
                                 aria-current={current ? 'page' : undefined}
+                                prefetch={false}
                             >
                                 {item.label}
                             </Link>

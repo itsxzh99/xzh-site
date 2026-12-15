@@ -120,3 +120,43 @@ button:focus-visible {
     outline: 2px solid var(--color-ink); /* outline 不占布局空间，画在盒子外侧，不会把周围元素挤动 */
     outline-offset: 3px; /* 外圈与元素之间留 3px 空隙，避免紧贴边缘看不清 */
 }
+
+.home-section + .home-section {
+    margin-block-start: 96px;
+}
+
+.home-tagline {
+    color: var(--color-muted);
+}
+
+.social-list {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.social-list__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
+    color: var(--color-muted);
+}
+
+.social-list__link:hover,
+.social-list__link:focus-visible {
+    color: var(--color-link);
+}
+
+.home-empty {
+    color: var(--color-muted);
+}
+
+@media (max-width: 600px) {
+    .home-section + .home-section {
+        margin-block-start: 48px;
+    }
+}
