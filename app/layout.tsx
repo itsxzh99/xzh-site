@@ -9,9 +9,23 @@ export const metadata: Metadata = {
     description: '开发者，写代码也写字',
 }
 
+const themeInit = `(function () {
+    try {
+        var theme = localStorage.getItem('theme')
+        if (theme === 'light' || theme === 'dark') {
+            document.documentElement.dataset.theme = theme
+        }
+    } catch (e) {    
+    }
+})
+()`
+
 export default function RootLayout({ children }: { children: ReactNode }) {
     return (
-        <html lang="zh-CN">
+        <html lang="zh-CN" suppressHydrationWarning>
+            <head>
+                <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+            </head>
             <body>
                 <a className="skip-link" href="#main-content">
                     跳转正文

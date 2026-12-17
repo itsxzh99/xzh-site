@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 :root {
-    color-scheme: light dark;
+    color-scheme: light;
     --color-bg: #faf9f7;
     --color-ink: #37352f;
     --color-muted: #787774;
@@ -159,4 +159,37 @@ button:focus-visible {
     .home-section + .home-section {
         margin-block-start: 48px;
     }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+        color-scheme: dark;
+        --color-bg: #191919;
+        --color-ink: #d4d4d4;
+        --color-muted: #9b9b9b;
+        --color-rule: #2f2f2f;
+        --color-link: #529cca;
+        --color-code-bg: #222222;
+    }
+}
+
+:root[data-theme='dark'] {
+    color-scheme: dark;
+    --color-bg: #191919;
+    --color-ink: #d4d4d4;
+    --color-muted: #9b9b9b;
+    --color-rule: #2f2f2f;
+    --color-link: #529cca;
+    --color-code-bg: #222222;
+}
+
+.theme-toggle {
+    padding: 4px 8px;
+    color: var(--color-muted);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    color: var(--color-link);
 }

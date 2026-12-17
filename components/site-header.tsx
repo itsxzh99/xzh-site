@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { SiteNav } from './site-nav'
+import { ThemeToggle } from './theme-toggle'
 export function SiteHeader() {
     return (
         <header className="site-header">
@@ -9,6 +10,7 @@ export function SiteHeader() {
                     itsxzh
                 </Link>
                 <SiteNav />
+                <ThemeToggle />
             </div>
         </header>
     )
